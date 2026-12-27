@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#070d17" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d17'/%3E%3Cpath d='M17 12h8v18l17-18h11L34 31l20 21H43L25 35v17h-8z' fill='%23d9b676'/%3E%3C/svg%3E" />
+  <title>KOVAL CITY 3 — After Hours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-container" aria-label="3D game world"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">K</span><div><strong>KOVAL CITY <i>3</i></strong><small>AFTER HOURS · FREE ROAM</small></div></div>
+      <div class="top-center"><span class="live-dot"></span><span id="district-label">WEST HAVEN</span><span class="divider"></span><span id="weather-label">CLEAR · 21°</span></div>
+      <div class="top-right"><div class="clock"><small>LOCAL TIME</small><b id="clock">21:42</b></div><button id="pause-btn" class="icon-button" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <section class="mission-card glass-panel">
+      <div class="mission-kicker"><span class="mission-icon">✦</span> CURRENT STORY</div>
+      <div id="mission-title" class="mission-title">A night to remember</div>
+      <div id="mission-copy" class="mission-copy">Meet Lily at the mansion, then take the new Koval GT for a city spin.</div>
+      <div class="mission-progress"><span id="mission-progress"></span></div>
+      <div class="mission-footer"><span id="mission-step">01 / 03</span><span>OPEN JOURNAL <kbd>J</kbd></span></div>
+    </section>
+    <section class="player-card glass-panel"><div class="avatar-chip">T</div><div class="player-meta"><b>Tymofii Koval</b><span><i class="status-dot"></i> Feeling good</span></div><div class="cash"><small>BALANCE</small><b id="cash">$24,850</b></div></section>
+    <div class="location-tag"><span class="location-pin">⌖</span><span id="location-name">KOVAL MANSION</span></div>
+    <section class="minimap-wrap glass-panel"><div class="map-heading"><span>⌖ CITY MAP</span><button id="map-expand">↗</button></div><canvas id="minimap" width="220" height="220"></canvas><div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-home"></i> HOME</span></div></section>
+    <div id="interaction-hint" class="interaction-hint"><span class="hint-key">E</span><span id="hint-copy">Talk to Lily</span></div>
+    <div id="toast" class="toast"></div>
+    <div id="dialogue" class="dialogue glass-panel"><div class="dialogue-person"><span id="dialogue-avatar">L</span><div><b id="dialogue-name">Lily</b><small id="dialogue-role">SISTER · KOVAL FAMILY</small></div><button id="dialogue-close">×</button></div><p id="dialogue-line"></p><button id="dialogue-next" class="dialogue-next">KEEP TALKING <span>↗</span></button></div>
+    <nav class="quick-actions"><button data-action="phone"><span>▣</span><small>PHONE</small><kbd>P</kbd></button><button data-action="car"><span>⌁</span><small>GARAGE</small><kbd>G</kbd></button><button data-action="channel"><span>◉</span><small>CHANNELS</small></button><button data-action="journal"><span>☰</span><small>JOURNAL</small><kbd>J</kbd></button></nav>
+    <section id="phone-panel" class="modal glass-panel"><button class="modal-close">×</button><div class="phone-notch"></div><div class="modal-eyebrow">KOVAL MOBILE · 5G</div><h2>What's the plan?</h2><p class="modal-sub">Stay connected around Koval City.</p><div class="phone-grid"><button data-phone="family"><span>♡</span><b>Family</b><small>Reach your people</small></button><button data-phone="map"><span>⌖</span><b>City map</b><small>Find your next stop</small></button><button data-phone="weather"><span>☼</span><b>Weather</b><small>Change the forecast</small></button><button data-phone="camera"><span>▣</span><b>Snapshot</b><small>Capture the moment</small></button><button data-phone="music"><span>♫</span><b>Music</b><small>Late night drive</small></button><button data-phone="save"><span>↥</span><b>Save game</b><small>Keep your progress</small></button></div><div class="phone-bottom"><span>● ● ● ● ●</span><b>KOVAL CITY</b><span>100%</span></div></section>
+    <section id="garage-panel" class="modal glass-panel wide-modal"><button class="modal-close">×</button><div class="modal-eyebrow">KOVAL MOTOR CLUB · PRIVATE COLLECTION</div><h2>Choose your ride</h2><p class="modal-sub">Your keys. Your city. Pick a car to take out.</p><div class="car-catalog" id="car-catalog"></div><div class="garage-note">Drive up to a vehicle and press <kbd>E</kbd> to get in. Press <kbd>E</kbd> again to step out.</div></section>
+    <section id="channel-panel" class="modal glass-panel wide-modal"><button class="modal-close">×</button><div class="modal-eyebrow">KOVAL MEDIA NETWORK</div><h2>On the air</h2><p class="modal-sub">A little city life, captured in real time.</p><div class="channel-grid"><article class="channel-card"><div class="channel-art gaming-art"><span>▶</span><small>LIVE STUDIO</small></div><div class="channel-info"><span class="channel-logo">KT</span><div><b>kingtymofii</b><small>Life, games & everything in between</small></div></div><div class="channel-stats"><b>248K</b><span>SUBSCRIBERS</span><button data-channel="kingtymofii">OPEN STUDIO ↗</button></div></article><article class="channel-card"><div class="channel-art cars-art"><span>◈</span><small>NEW VIDEO</small></div><div class="channel-info"><span class="channel-logo gold">KC</span><div><b>Koval Cars</b><small>Beautiful machines. Better stories.</small></div></div><div class="channel-stats"><b>91K</b><span>SUBSCRIBERS</span><button data-channel="Koval Cars">OPEN STUDIO ↗</button></div></article></div></section>
+    <section id="journal-panel" class="modal glass-panel"><button class="modal-close">×</button><div class="modal-eyebrow">STORY · CHAPTER 01</div><h2>After hours</h2><p class="modal-sub">A new city, a full tank, and your favorite people close by.</p><div class="journal-list" id="journal-list"></div></section>
+    <section id="pause-panel" class="modal glass-panel"><div class="modal-eyebrow">KOVAL CITY 3</div><h2>Take a breather.</h2><p class="modal-sub">Your city will wait right here.</p><button id="resume-btn" class="primary-button">BACK TO THE CITY <span>↗</span></button><button id="save-btn" class="secondary-button">SAVE YOUR PROGRESS</button><div class="settings-row"><span>WORLD LIGHTING</span><div><button data-time="day">DAY</button><button data-time="night">NIGHT</button></div></div><div class="settings-row"><span>WEATHER</span><div><button data-weather="clear">CLEAR</button><button data-weather="rain">RAIN</button></div></div></section>
+    <div class="touch-controls" id="touch-controls"><div class="move-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div class="drive-pad"><button data-action="interact" class="touch-action">E<br><small>ACT</small></button><button data-action="sprint" class="touch-action">⇧<br><small>RUN</small></button></div></div>
+    <div id="loading-screen"><div class="loader-brand"><span>K</span><div>KOVAL CITY <i>3</i><small>AFTER HOURS</small></div></div><div class="loading-bar"><i></i></div><p>BUILDING YOUR CITY...</p></div>
+    <div class="unsupported" id="unsupported">This city needs WebGL. Please open it in a modern browser.</div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
