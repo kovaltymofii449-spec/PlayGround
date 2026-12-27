@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#07111c" />
+  <title>Koval City — Life Beyond the Ordinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Koval City home"><span class="brand-mark">K</span><span>KOVAL <i>CITY</i></span></a>
+      <div class="top-center"><span class="live-dot"></span><span id="district">KOVAL ESTATES</span><span class="separator">/</span><span id="weather">CLEAR SKIES</span></div>
+      <div class="top-stats"><div class="stat"><span class="stat-icon sun-icon">☀</span><span id="clock">08:24 AM</span></div><div class="stat cash"><span class="cash-icon">$</span><span id="money">24,850</span></div><button class="icon-button" id="settingsBtn" aria-label="Settings">⚙</button></div>
+    </header>
+
+    <section class="mission-card glass" id="missionCard">
+      <div class="eyebrow"><span class="mission-pin">◆</span> STORY · <span id="missionCount">01 / 20</span></div>
+      <h1 id="missionTitle">Welcome Home</h1>
+      <p id="missionDesc">Step outside and take in your new home.</p>
+      <div class="mission-bottom"><div class="progress-track"><span id="missionProgress"></span></div><span id="missionReward">+$500</span></div>
+    </section>
+
+    <div class="location-label"><span class="location-line"></span><span id="locationName">KOVAL MANSION</span><small>YOUR HOME</small></div>
+
+    <section class="minimap glass" aria-label="City map">
+      <div class="map-head"><span>KO<span class="accent">VAL</span> CITY</span><button id="expandMap" aria-label="Expand map">↗</button></div>
+      <canvas id="mapCanvas" width="176" height="130"></canvas>
+      <div class="map-foot"><span class="map-dot"></span><span id="mapDistrict">KOVAL ESTATES</span><span class="map-n">N</span></div>
+    </section>
+
+    <section class="objective-toast glass" id="toast"><span class="toast-icon">✦</span><span id="toastText">Welcome to Koval City</span></section>
+    <div class="interaction-hint" id="interactionHint"><span class="keycap">E</span><span id="hintText">Interact</span></div>
+
+    <div class="left-controls">
+      <div class="joystick" id="joystick"><div class="joy-ring"><span class="joy-center" id="joyKnob"></span></div><span class="joy-label">MOVE</span></div>
+      <button class="run-button" id="runBtn"><span>ϟ</span><small>SPRINT</small></button>
+    </div>
+
+    <div class="right-controls">
+      <button class="control-button phone-button" id="phoneBtn"><span class="button-glyph">▣</span><small>PHONE</small><i class="notification"></i></button>
+      <button class="control-button camera-button" id="cameraBtn"><span class="button-glyph">◎</span><small>CAMERA</small></button>
+      <button class="control-button action-button" id="actionBtn"><span class="button-glyph">↗</span><small id="actionLabel">ACTION</small></button>
+    </div>
+
+    <div class="bottom-bar"><span>KO<span class="accent">VAL</span> LIFE <b>•</b> A NEW CHAPTER</span><span class="controls-hint">WASD MOVE <i>·</i> E INTERACT <i>·</i> SHIFT SPRINT</span></div>
+
+    <aside class="phone-panel glass" id="phonePanel">
+      <div class="phone-notch"></div><div class="phone-top"><span id="phoneTime">08:24</span><span>●●● ◉</span></div>
+      <div class="phone-brand"><div class="phone-logo">K</div><div><strong>KOVAL</strong><small>YOUR LIFE, CONNECTED</small></div><button class="close-button" data-close="phonePanel">×</button></div>
+      <div class="phone-date"><span>MONDAY, JUNE 16</span><b id="phoneGreeting">Good morning, Tymofii.</b></div>
+      <div class="app-grid">
+        <button class="app-tile" data-app="messages"><span class="app-icon msg">▤</span><b>Messages</b><small>Family chat</small></button>
+        <button class="app-tile" data-app="map"><span class="app-icon gps">⌖</span><b>City GPS</b><small>Explore Koval</small></button>
+        <button class="app-tile" data-app="bank"><span class="app-icon bank">＄</span><b>Koval Bank</b><small>Personal account</small></button>
+        <button class="app-tile" data-app="career"><span class="app-icon career">▶</span><b>Creator Studio</b><small>2 channels</small></button>
+        <button class="app-tile" data-app="garage"><span class="app-icon garage">▱</span><b>My Garage</b><small>Vehicle collection</small></button>
+        <button class="app-tile" data-app="calendar"><span class="app-icon cal">▦</span><b>Calendar</b><small>What's happening</small></button>
+      </div>
+      <div class="family-message"><div class="avatar">L</div><div><small>LILY · FAMILY GROUP</small><p>Breakfast is getting cold! Come downstairs 🥐</p></div><span class="message-time">NOW</span></div>
+      <div class="phone-bottom"><span>◉</span><span>◉</span><span>◉</span><span>◉</span></div>
+    </aside>
+
+    <section class="modal-backdrop" id="modalBackdrop"><div class="modal glass" id="modal"><button class="close-button modal-close" id="modalClose">×</button><div id="modalContent"></div></div></section>
+    <section class="mission-complete glass" id="missionComplete"><span class="complete-star">✦</span><small>MISSION COMPLETE</small><h2 id="completeTitle">Welcome Home</h2><p id="completeReward">+$500 added to your account</p><button id="continueBtn">CONTINUE <span>→</span></button></section>
+    <div class="fade-screen" id="fadeScreen"></div>
+    <div class="loading-screen" id="loadingScreen"><div class="loader-mark">K</div><div class="loader-title">KOVAL <span>CITY</span></div><div class="loader-bar"><i></i></div><small>BUILDING YOUR WORLD</small></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
