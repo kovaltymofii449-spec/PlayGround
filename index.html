@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1218">
+  <title>KOVAL CITY 3 — After Hours</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Koval City 3 open world simulator">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Koval City home"><span class="brand-mark">K<span>3</span></span><span class="brand-name">KOVAL CITY<small>AFTER HOURS</small></span></a>
+      <div class="location"><span class="live-dot"></span><span id="district">KOVAL HEIGHTS</span><span class="divider">/</span><span id="clock">16:42</span></div>
+      <div class="top-actions"><span class="weather" id="weatherBadge">☀️ <b>24°</b></span><button class="icon-btn" id="saveBtn" title="Save game">↥</button><button class="icon-btn" id="soundBtn" title="Sound">◖))</button></div>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="mission-tag">ACTIVE MISSION</span><span id="missionNumber">01 / 06</span></div>
+      <h1 id="missionTitle">Home is calling</h1>
+      <p id="missionDescription">Meet Lily at the mansion. It’s time to get the crew together.</p>
+      <div class="mission-bottom"><div class="mission-progress"><i id="missionProgress"></i></div><span id="missionDistance">1.2 km</span></div>
+      <div class="mission-reward"><span>✦</span> <b id="rewardText">+250</b> <small>CITY CREDITS</small></div>
+    </section>
+    <div class="right-stack">
+      <section class="cash-card glass"><span class="eyebrow">WALLET</span><strong><span class="currency">¢</span><span id="cash">2,450</span></strong><span class="wallet-sub">City credits</span></section>
+      <button class="map-card glass" id="mapToggle" aria-label="Open city map">
+        <canvas id="miniMap" width="190" height="150"></canvas><span class="map-label">CITY MAP <b>↗</b></span><span class="map-scale">N</span>
+      </button>
+    </div>
+    <div class="interaction glass" id="interaction"><span class="keycap">E</span><span id="interactionText">Talk to Lily</span><span class="interaction-arrow">↗</span></div>
+    <div class="bottom-left"><div class="avatar"><span>TY</span><i></i></div><div class="player-info"><b>Tymofii Koval</b><span><i class="status-dot"></i><span id="activity">Out exploring</span></span></div><div class="separator"></div><div class="stat"><span class="stat-icon">✦</span><span><b id="level">LVL 03</b><small>URBAN LEGEND</small></span></div></div>
+    <div class="bottom-center"><button class="tool-btn" id="phoneBtn"><span>▣</span><small>PHONE</small><kbd>Q</kbd></button><button class="tool-btn" id="vehicleBtn"><span>⌁</span><small>VEHICLE</small><kbd>V</kbd></button><button class="tool-btn" id="weatherBtn"><span>◉</span><small>WEATHER</small></button></div>
+    <div class="bottom-right"><div class="speed-wrap" id="speedWrap"><span class="speed-label">SPEED</span><b id="speed">0</b><small>KM/H</small></div><div class="controls-hint" id="controlsHint">WASD <span>MOVE</span><br>SPACE <span>SPRINT</span></div></div>
+    <div class="touch-controls" id="touchControls"><div class="joystick" id="joystick"><div class="joy-knob" id="joyKnob"></div></div><button class="touch-action" id="touchAction">E</button><button class="touch-boost" id="touchBoost">⇧</button><div class="drive-controls" id="driveControls"><button data-drive="left">◀</button><button data-drive="brake">▼</button><button data-drive="right">▶</button><button data-drive="gas">▲</button></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <section class="phone-panel glass" id="phonePanel">
+        <div class="phone-top"><span class="eyebrow">KOVAL MOBILE</span><button class="close-btn" data-close>×</button></div>
+        <div class="phone-clock" id="phoneClock">16:42</div><p class="phone-greeting">What’s the plan, Tymofii?</p>
+        <div class="app-grid">
+          <button class="app-tile" data-app="map"><i class="app-icon map-icon">⌖</i><span>City map</span></button>
+          <button class="app-tile" data-app="people"><i class="app-icon people-icon">♙</i><span>Contacts</span></button>
+          <button class="app-tile" data-app="channels"><i class="app-icon video-icon">▷</i><span>Channels</span></button>
+          <button class="app-tile" data-app="garage"><i class="app-icon car-icon">⌁</i><span>My garage</span></button>
+          <button class="app-tile" data-app="weather"><i class="app-icon weather-icon">☀</i><span>Weather</span></button>
+          <button class="app-tile" data-app="save"><i class="app-icon save-icon">↥</i><span>Save game</span></button>
+        </div>
+        <div class="phone-content" id="phoneContent"></div><div class="phone-footer"><span class="phone-signal">●●●</span> KOVAL MOBILE <span id="phoneBattery">100%</span></div>
+      </section>
+      <section class="dialog-panel glass hidden" id="dialogPanel"><div class="dialog-heading"><div class="npc-avatar" id="npcAvatar">L</div><div><span class="eyebrow" id="npcRole">YOUR SISTER</span><h2 id="npcName">Lily Koval</h2></div><button class="close-btn" data-close>×</button></div><p class="dialog-quote" id="dialogQuote"></p><div class="dialog-options" id="dialogOptions"></div></section>
+      <section class="map-panel glass hidden" id="mapPanel"><div class="phone-top"><div><span class="eyebrow">EXPLORE THE CITY</span><h2>Koval City</h2></div><button class="close-btn" data-close>×</button></div><canvas id="largeMap" width="640" height="440"></canvas><div class="map-legend"><span>◆ YOU</span><span>★ MISSION</span><span>● CREW</span><span>⌂ LANDMARKS</span></div></section>
+    </div>
+    <div class="chapter-toast" id="chapterToast"><span class="chapter-kicker">WELCOME TO</span><b>KOVAL CITY</b><span>A CITY THAT NEVER STANDS STILL</span></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
